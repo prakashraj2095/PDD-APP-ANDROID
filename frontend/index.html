@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusForge — Forge Your Focus. Master Your Time.</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#5b3df5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <section id="splash-screen" class="view active">
+    <div class="splash-rings" aria-hidden="true">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+    </div>
+
+    <div class="splash-content">
+      <div class="logo-badge logo-badge-lg">
+        <img src="assets/logo.png" alt="FocusForge Logo" class="app-logo-img" />
+      </div>
+
+      <h1 class="splash-title">FocusForge</h1>
+      <p class="splash-tagline">Forge Your Focus. Master Your Time.</p>
+      <p class="splash-desc">
+        AI-powered distraction control, deep work timers, and adaptive<br />
+        study planning built for engineering students.
+      </p>
+
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="splash-progress"></div>
+        </div>
+        <p class="progress-status" id="splash-status">Initializing workspace &amp; study streak...</p>
+      </div>
+
+      <div class="splash-actions">
+        <button type="button" class="btn btn-white" id="btn-continue-signin">
+          Continue to Sign In <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AUTH SCREEN (LOGIN / SIGN UP / FORGOT PASSWORD) ==================== -->
+  <section id="auth-screen" class="view">
+    <!-- Left Brand Panel -->
+    <aside class="auth-brand-panel">
+      <div class="brand-header" id="brand-home-link" role="button" tabindex="0" title="Back to Splash Screen">
+        <div class="logo-badge logo-badge-sm">
+          <img src="assets/logo.png" alt="FocusForge Logo" class="app-logo-img" />
+        </div>
+        <span class="brand-name">FocusForge</span>
+      </div>
+
+      <div class="brand-hero">
+        <h2 class="brand-headline">Forge Your Focus.<br />Master Your Time.</h2>
+        <p class="brand-subtext">
+          Block social distractions during study blocks, track your discipline
+          score, and generate adaptive exam revision schedules.
+        </p>
+
+        <div class="feature-cards">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2 2"></path>
+                <path d="M5 3 2 6"></path>
+                <path d="m22 6-3-3"></path>
+                <path d="M12 5V3"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>25 / 50 / 90 min Deep Focus</h3>
+              <p>Structured Pomodoro &amp; deep work intervals</p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M17 19h4"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>AI Exam Study Planner</h3>
+              <p>Daily chapter targets &amp; missed-task recovery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <!-- Toast / Feedback Banner -->
+        <div id="auth-toast" class="toast hidden" role="alert"></div>
+
+        <!-- ===== LOG IN VIEW ===== -->
+        <div id="login-view" class="auth-subview active">
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-subtitle">Sign in to sync your study streak and AI planner.</p>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-target="login-view" role="tab" aria-selected="true">Log In</button>
+            <button type="button" class="auth-tab" data-target="signup-view" role="tab" aria-selected="false">Sign Up</button>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <input type="email" id="login-email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="login-password">Password</label>
+                <button type="button" class="link-btn" id="btn-forgot-password">Forgot password?</button>
+              </div>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" id="login-password" placeholder="••••••••••••" required />
+                <button type="button" class="toggle-password" data-input="login-password" aria-label="Toggle password visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Log In to FocusForge</button>
+          </form>
+
+          <div class="divider"><span>or continue with</span></div>
+
+          <button type="button" class="btn btn-google btn-full" id="btn-google-login">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google
+          </button>
+        </div>
+
+        <!-- ===== CREATE ACCOUNT (SIGN UP) VIEW ===== -->
+        <div id="signup-view" class="auth-subview">
+          <h2 class="auth-title">Create your account</h2>
+          <p class="auth-subtitle">Start building your study streak and AI revision plan.</p>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab" data-target="login-view" role="tab" aria-selected="false">Log In</button>
+            <button type="button" class="auth-tab active" data-target="signup-view" role="tab" aria-selected="true">Sign Up</button>
+          </div>
+
+          <form id="signup-form" novalidate>
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <input type="text" id="signup-name" placeholder="Aarav Sharma" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <input type="email" id="signup-email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" id="signup-password" placeholder="At least 8 characters" minlength="8" required />
+                <button type="button" class="toggle-password" data-input="signup-password" aria-label="Toggle password visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-confirm">Confirm Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" id="signup-confirm" placeholder="Re-enter password" minlength="8" required />
+                <button type="button" class="toggle-password" data-input="signup-confirm" aria-label="Toggle password visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Create FocusForge Account</button>
+          </form>
+
+          <div class="divider"><span>or continue with</span></div>
+
+          <button type="button" class="btn btn-google btn-full" id="btn-google-signup">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google
+          </button>
+        </div>
+
+        <!-- ===== FORGOT PASSWORD VIEW ===== -->
+        <div id="forgot-view" class="auth-subview">
+          <button type="button" class="back-link" id="btn-back-login">
+            <span aria-hidden="true">&larr;</span> Back to Log In
+          </button>
+
+          <h2 class="auth-title">Reset your password</h2>
+          <p class="auth-subtitle">
+            Enter your email address and we'll send you a link to reset your password.
+          </p>
+
+          <form id="forgot-form" novalidate>
+            <div class="form-group">
+              <label for="forgot-email">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <input type="email" id="forgot-email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Reset Link</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== DASHBOARD (STUDENT WORKSPACE) ==================== -->
+  <section id="dashboard-screen" class="view">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand" id="dash-brand-home" role="button" tabindex="0" title="Back to Splash">
+          <div class="sidebar-logo">
+            <img src="assets/logo.png" alt="FocusForge Logo" class="app-logo-img" />
+          </div>
+          <div>
+            <div class="sidebar-title">FocusForge</div>
+            <div class="sidebar-subtitle">Student Workspace</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <button type="button" class="nav-item active" data-nav="Dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            Dashboard
+          </button>
+          <button type="button" class="nav-item" data-nav="Focus Timer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+            Focus Timer
+          </button>
+          <button type="button" class="nav-item" data-nav="Deep Work">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            Deep Work
+          </button>
+          <button type="button" class="nav-item" data-nav="Analytics">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            Analytics
+          </button>
+          <button type="button" class="nav-item" data-nav="AI Planner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+            AI Planner
+          </button>
+          <button type="button" class="nav-item" data-nav="Subjects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Subjects
+          </button>
+          <button type="button" class="nav-item" data-nav="Study History">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            Study History
+          </button>
+          <button type="button" class="nav-item" data-nav="Profile and Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            Profile and Settings
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card" id="btn-signout" role="button" tabindex="0" title="Click to Sign Out">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <div class="user-name" id="dash-user-label">Aarav Sharma</div>
+            <div class="user-meta">B.Tech CS &bull; Sem 8</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="dash-main-area">
+      <!-- PAGE: DASHBOARD -->
+      <div id="page-dashboard" class="dash-page active">
+      <header class="dash-topbar">
+        <div>
+          <div class="dash-date">Thursday, Dec 17, 2026</div>
+          <h1 class="dash-greeting">Good morning, Aarav</h1>
+        </div>
+        <div class="dash-topbar-actions">
+          <span class="streak-pill">&#x1F525; 14-Day Streak</span>
+          <button type="button" class="btn btn-primary" id="btn-start-focus">
+            <span aria-hidden="true">&#9654;</span> Start Focus Session
+          </button>
+        </div>
+      </header>
+
+      <!-- 3 Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Study Hours Today</span>
+            <span class="stat-icon icon-purple">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+          </div>
+          <div class="stat-bottom">
+            <span class="stat-value">4h 20m</span>
+            <span class="stat-sub stat-green">87% of 5h goal</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Discipline Score</span>
+            <span class="stat-icon icon-purple">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </span>
+          </div>
+          <div class="stat-bottom">
+            <span class="stat-value">92%</span>
+            <span class="stat-sub stat-green">+4% vs last week</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Current Study Streak</span>
+            <span class="stat-icon icon-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+          </div>
+          <div class="stat-bottom">
+            <span class="stat-value">14 Days</span>
+            <span class="stat-sub stat-muted">Best: 21 days</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="dash-section">
+        <h2 class="section-title">Quick Actions</h2>
+        <div class="quick-actions-grid">
+          <button type="button" class="quick-card">
+            <span class="quick-icon solid-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+            </span>
+            <div class="quick-text">
+              <strong>Start Focus Session</strong>
+              <span>25m Pomodoro timer</span>
+            </div>
+          </button>
+
+          <button type="button" class="quick-card">
+            <span class="quick-icon soft-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </span>
+            <div class="quick-text">
+              <strong>Deep Work Mode</strong>
+              <span>Distraction blocker</span>
+            </div>
+          </button>
+
+          <button type="button" class="quick-card">
+            <span class="quick-icon soft-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <div class="quick-text">
+              <strong>View Analytics</strong>
+              <span>Weekly &amp; subject charts</span>
+            </div>
+          </button>
+
+          <button type="button" class="quick-card">
+            <span class="quick-icon soft-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+            </span>
+            <div class="quick-text">
+              <strong>AI Study Planner</strong>
+              <span>Adaptive exam schedule</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Weekly Productivity & Daily Study Goals -->
+      <section class="middle-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Weekly Productivity Summary</h2>
+              <p class="panel-subtitle">28h 45m total deep work logged this week</p>
+            </div>
+            <span class="avg-pill">Avg 4.1h / day</span>
+          </div>
+
+          <div class="bar-chart">
+            <div class="bar-col">
+              <span class="bar-val">3.5h</span>
+              <div class="bar-fill soft" style="height: 68%;"></div>
+              <span class="bar-day">Mon</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">4.8h</span>
+              <div class="bar-fill active" style="height: 92%;"></div>
+              <span class="bar-day">Tue</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">3.2h</span>
+              <div class="bar-fill soft" style="height: 62%;"></div>
+              <span class="bar-day">Wed</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">4.3h</span>
+              <div class="bar-fill active" style="height: 82%;"></div>
+              <span class="bar-day highlight">Thu</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">5.1h</span>
+              <div class="bar-fill active" style="height: 98%;"></div>
+              <span class="bar-day">Fri</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">4.0h</span>
+              <div class="bar-fill soft" style="height: 76%;"></div>
+              <span class="bar-day">Sat</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">3.8h</span>
+              <div class="bar-fill soft" style="height: 72%;"></div>
+              <span class="bar-day">Sun</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Daily Study Goals</h2>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="goals-count" id="goals-count">0 / 0 completed</span>
+              <button type="button" class="link-btn" id="btn-add-goal">+ Add Goal</button>
+            </div>
+          </div>
+
+          <div class="goals-list" id="goals-list"></div>
+        </div>
+      </section>
+
+      <!-- Recent Study Sessions -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title">Recent Study Sessions</h2>
+          <button type="button" class="link-btn">View all history</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sessions-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Date &amp; Time</th>
+                <th>Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Data Structures &amp; Algorithms</td>
+                <td class="muted">Today, 09:30 AM</td>
+                <td><strong>50m</strong></td>
+                <td><span class="status-pill completed">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Operating Systems</td>
+                <td class="muted">Today, 08:15 AM</td>
+                <td><strong>50m</strong></td>
+                <td><span class="status-pill completed">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Machine Learning</td>
+                <td class="muted">Yesterday, 07:45 PM</td>
+                <td><strong>18m</strong></td>
+                <td><span class="status-pill interrupted">Interrupted</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      </div><!-- /#page-dashboard -->
+
+      <!-- PAGE: FOCUS TIMER -->
+      <div id="page-focus-timer" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">Focus Timer</h1>
+            <p class="page-sub">Select your subject and duration to enter distraction-free deep study.</p>
+          </div>
+          <span class="status-dot-pill" id="timer-status-pill"><span class="dot"></span> Ready to Focus</span>
+        </header>
+
+        <div class="timer-layout">
+          <div class="panel-card timer-main-card">
+            <div class="segmented-pill">
+              <button type="button" class="seg-btn active" data-mode="focus">Focus Session</button>
+              <button type="button" class="seg-btn" data-mode="break">Break Timer (5m)</button>
+            </div>
+
+            <div class="timer-ring-wrap">
+              <svg class="timer-svg" width="230" height="230" viewBox="0 0 230 230">
+                <circle class="ring-bg" cx="115" cy="115" r="100"></circle>
+                <circle class="ring-progress" id="timer-ring-progress" cx="115" cy="115" r="100"></circle>
+              </svg>
+              <div class="timer-center">
+                <div class="timer-display" id="timer-display">25 : 00</div>
+                <div class="timer-subject-label" id="timer-subject-label">Data Structures &amp; Algorithms</div>
+              </div>
+            </div>
+
+            <div class="duration-pills">
+              <button type="button" class="dur-pill active" data-mins="25">25 min</button>
+              <button type="button" class="dur-pill" data-mins="50">50 min</button>
+              <button type="button" class="dur-pill" data-mins="90">90 min</button>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn btn-primary" id="btn-timer-start">&#9654; Start</button>
+              <button type="button" class="btn btn-outline" id="btn-timer-reset">&#8634; Reset</button>
+            </div>
+          </div>
+
+          <div class="timer-side-col">
+            <div class="panel-card">
+              <h3 class="card-heading">Subject Selection</h3>
+              <select class="select-input" id="timer-subject-select">
+                <option value="Data Structures &amp; Algorithms">Data Structures &amp; Algorithms</option>
+                <option value="Operating Systems">Operating Systems</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Database Management Systems">Database Management Systems</option>
+              </select>
+              <div class="progress-row-label">
+                <span>Session Progress</span>
+                <span class="purple-text" id="timer-progress-pct">0%</span>
+              </div>
+              <div class="thin-bar"><div class="thin-bar-fill" id="timer-progress-bar" style="width: 0%;"></div></div>
+            </div>
+
+            <div class="panel-card">
+              <h3 class="card-heading">Today's Pomodoro Cycles</h3>
+              <div class="cycles-row" id="pomodoro-cycles">
+                <span class="cycle-dot done">1</span>
+                <span class="cycle-dot done">2</span>
+                <span class="cycle-dot done">3</span>
+                <span class="cycle-dot current">4</span>
+                <span class="cycle-dot">5</span>
+              </div>
+              <p class="cycle-note" id="cycle-note">3 completed sessions today &bull; 15m break earned after cycle 4.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: DEEP WORK -->
+      <div id="page-deep-work" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">Deep Work Mode</h1>
+            <p class="page-sub">Block distracting social and video apps during your study block.</p>
+          </div>
+          <span class="status-dot-pill" id="deepwork-status-pill"><span class="dot muted"></span> Focus Mode: Inactive</span>
+        </header>
+
+        <div class="deepwork-layout">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Distracting Apps</h2>
+              <span class="purple-text" id="blocked-count">3 of 4 selected</span>
+            </div>
+            <div class="app-toggle-list" id="app-toggle-list">
+              <label class="app-toggle-item">
+                <div class="app-info">
+                  <span class="app-icon purple-bg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  </span>
+                  <div><strong>Instagram</strong><span>Reels &amp; direct messages</span></div>
+                </div>
+                <input type="checkbox" checked />
+                <span class="switch"></span>
+              </label>
+              <label class="app-toggle-item">
+                <div class="app-info">
+                  <span class="app-icon red-bg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
+                  </span>
+                  <div><strong>YouTube</strong><span>Shorts &amp; entertainment feed</span></div>
+                </div>
+                <input type="checkbox" checked />
+                <span class="switch"></span>
+              </label>
+              <label class="app-toggle-item">
+                <div class="app-info">
+                  <span class="app-icon blue-bg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                  </span>
+                  <div><strong>Facebook</strong><span>Social feed &amp; groups</span></div>
+                </div>
+                <input type="checkbox" checked />
+                <span class="switch"></span>
+              </label>
+              <label class="app-toggle-item">
+                <div class="app-info">
+                  <span class="app-icon green-bg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h4"/></svg>
+                  </span>
+                  <div><strong>WhatsApp</strong><span>Group chats &amp; notifications</span></div>
+                </div>
+                <input type="checkbox" />
+                <span class="switch"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 14px;">Session Configuration</h2>
+            <p class="small-label">Session Duration</p>
+            <div class="dw-duration-grid">
+              <button type="button" class="dw-dur">30 min</button>
+              <button type="button" class="dw-dur active">60 min</button>
+              <button type="button" class="dw-dur">120 min</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="btn-toggle-deepwork">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              Enable Deep Work Mode
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: ANALYTICS -->
+      <div id="page-analytics" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">Analytics Dashboard</h1>
+            <p class="page-sub">Track study consistency, peak focus hours, and subject distribution.</p>
+          </div>
+          <div class="segmented-pill">
+            <button type="button" class="seg-btn active">This Week</button>
+            <button type="button" class="seg-btn">This Month</button>
+          </div>
+        </header>
+
+        <section class="stats-grid-4">
+          <div class="stat-card"><span class="stat-label">Daily Avg Study</span><div class="stat-value" id="an-daily-avg">0h 0m</div><span class="stat-sub stat-muted" id="an-daily-sub">From your sessions</span></div>
+          <div class="stat-card"><span class="stat-label">Discipline Score</span><div class="stat-value" id="an-discipline">0%</div><span class="stat-sub stat-muted" id="an-discipline-sub">Completion rate</span></div>
+          <div class="stat-card"><span class="stat-label">Total Study Time</span><div class="stat-value" id="an-total-time">0h 0m</div><span class="stat-sub purple-text" id="an-sessions-count">0 sessions</span></div>
+          <div class="stat-card"><span class="stat-label">Daily Goal Target</span><div class="stat-value" id="an-goal-progress">0%</div><span class="stat-sub stat-muted" id="an-goal-sub">Goal: 5h / day</span></div>
+        </section>
+
+        <section class="middle-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Weekly Productivity Comparison</h2>
+                <p class="panel-subtitle" id="an-week-sub">0h 0m logged across your sessions</p>
+              </div>
+              <span class="status-pill completed" id="an-week-badge">0h</span>
+            </div>
+            <div class="bar-chart" id="an-bar-chart">
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Mon</span></div>
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Tue</span></div>
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Wed</span></div>
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Thu</span></div>
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Fri</span></div>
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Sat</span></div>
+              <div class="bar-col"><span class="bar-val">0h</span><div class="bar-fill soft" style="height:4%"></div><span class="bar-day">Sun</span></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title" style="margin-bottom:16px;">Subject-Wise Distribution</h2>
+            <div class="dist-list" id="an-dist-list">
+              <p class="panel-subtitle">Complete a focus session to see subject distribution.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-header">
+            <div><h2 class="panel-title">Study Streak Tracker</h2><p class="panel-subtitle">Consistent daily sessions</p></div>
+            <span class="stat-sub stat-green" id="an-streak-label">0-day streak</span>
+          </div>
+          <div class="streak-grid" id="an-streak-grid"></div>
+        </section>
+      </div>
+
+      <!-- PAGE: AI PLANNER -->
+      <div id="page-ai-planner" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">AI Study Planner</h1>
+            <p class="page-sub">Generate an adaptive daily study &amp; revision schedule around your exam dates.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-adjust-missed">Adjust Missed Tasks</button>
+        </header>
+
+        <div class="planner-layout">
+          <div class="panel-card">
+            <h2 class="panel-title" style="margin-bottom:16px;">Exam Parameters</h2>
+            <div class="form-group">
+              <label>Subject</label>
+              <select class="select-input" id="planner-subject">
+                <option>Data Structures &amp; Algorithms</option>
+                <option>Operating Systems</option>
+                <option>Machine Learning</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Exam Date</label>
+              <input type="date" class="select-input" id="planner-date" value="2027-01-12" />
+            </div>
+            <div class="two-col-inputs">
+              <div class="form-group"><label>Total Chapters</label><input type="number" class="select-input" id="planner-chapters" value="16" /></div>
+              <div class="form-group"><label>Daily Hours</label><input type="number" class="select-input" id="planner-hours" value="4" /></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="btn-generate-plan">Generate Study Plan</button>
+          </div>
+
+          <div class="planner-right">
+            <div class="ai-rec-banner" id="ai-rec-banner">
+              <strong>AI Recommendation</strong>
+              <p>With 26 days remaining and 4 chapters left in DSA, allocate 90m/day to Dynamic Programming and reserve Jan 5–11 for mock tests and spaced revision.</p>
+            </div>
+
+            <div class="planner-cards-2">
+              <div class="panel-card">
+                <h3 class="card-heading">Today's Study Targets</h3>
+                <div class="target-list" id="planner-targets-list">
+                  <p class="panel-subtitle">Generate a study plan to see today's targets.</p>
+                </div>
+              </div>
+              <div class="panel-card">
+                <h3 class="card-heading">Revision Schedule</h3>
+                <div class="target-list" id="planner-revision-list">
+                  <p class="panel-subtitle">Generate a study plan to see your revision schedule.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: SUBJECTS -->
+      <div id="page-subjects" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">Subject Management</h1>
+            <p class="page-sub">Manage semester courses, weekly study goals, and chapter completion.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-add-subject">+ Add Subject</button>
+        </header>
+
+        <div class="subjects-grid" id="subjects-grid">
+          <div class="panel-card subject-card">
+            <div class="panel-header"><div><h3 class="panel-title">Data Structures &amp; Algorithms</h3><p class="panel-subtitle">Weekly Goal: 10h</p></div></div>
+            <div class="subject-stats"><div><span>Total</span><strong>16</strong></div><div><span>Completed</span><strong class="stat-green">12</strong></div><div><span>Remaining</span><strong class="purple-text">4</strong></div></div>
+            <div class="progress-row-label"><span>Syllabus Progress</span><span class="purple-text">75%</span></div>
+            <div class="thin-bar"><div class="thin-bar-fill" style="width:75%"></div></div>
+          </div>
+          <div class="panel-card subject-card">
+            <div class="panel-header"><div><h3 class="panel-title">Operating Systems</h3><p class="panel-subtitle">Weekly Goal: 8h</p></div></div>
+            <div class="subject-stats"><div><span>Total</span><strong>14</strong></div><div><span>Completed</span><strong class="stat-green">9</strong></div><div><span>Remaining</span><strong class="purple-text">5</strong></div></div>
+            <div class="progress-row-label"><span>Syllabus Progress</span><span class="purple-text">64%</span></div>
+            <div class="thin-bar"><div class="thin-bar-fill" style="width:64%"></div></div>
+          </div>
+          <div class="panel-card subject-card">
+            <div class="panel-header"><div><h3 class="panel-title">Machine Learning</h3><p class="panel-subtitle">Weekly Goal: 7h</p></div></div>
+            <div class="subject-stats"><div><span>Total</span><strong>12</strong></div><div><span>Completed</span><strong class="stat-green">7</strong></div><div><span>Remaining</span><strong class="purple-text">5</strong></div></div>
+            <div class="progress-row-label"><span>Syllabus Progress</span><span class="purple-text">58%</span></div>
+            <div class="thin-bar"><div class="thin-bar-fill" style="width:58%"></div></div>
+          </div>
+          <div class="panel-card subject-card">
+            <div class="panel-header"><div><h3 class="panel-title">Database Management Systems</h3><p class="panel-subtitle">Weekly Goal: 5h</p></div></div>
+            <div class="subject-stats"><div><span>Total</span><strong>12</strong></div><div><span>Completed</span><strong class="stat-green">11</strong></div><div><span>Remaining</span><strong class="purple-text">1</strong></div></div>
+            <div class="progress-row-label"><span>Syllabus Progress</span><span class="purple-text">92%</span></div>
+            <div class="thin-bar"><div class="thin-bar-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: STUDY HISTORY -->
+      <div id="page-study-history" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">Study History</h1>
+            <p class="page-sub">Complete log of completed and interrupted focus sessions.</p>
+          </div>
+          <span class="avg-pill">Total Weekly Study Time <strong>28h 45m</strong></span>
+        </header>
+
+        <div class="history-filters">
+          <button type="button" class="dur-pill active" data-filter="all">All Sessions</button>
+          <button type="button" class="dur-pill" data-filter="completed">Completed</button>
+          <button type="button" class="dur-pill" data-filter="interrupted">Interrupted</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table class="sessions-table" id="history-table">
+              <thead><tr><th>Date &amp; Time</th><th>Subject</th><th>Duration</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr data-status="completed"><td class="muted">Dec 17, 2026 &bull; 09:30 AM</td><td>Data Structures &amp; Algorithms</td><td><strong>50m</strong></td><td><span class="status-pill completed">Completed</span></td></tr>
+                <tr data-status="completed"><td class="muted">Dec 17, 2026 &bull; 08:15 AM</td><td>Operating Systems</td><td><strong>50m</strong></td><td><span class="status-pill completed">Completed</span></td></tr>
+                <tr data-status="interrupted"><td class="muted">Dec 16, 2026 &bull; 07:45 PM</td><td>Machine Learning</td><td><strong>18m</strong></td><td><span class="status-pill interrupted">Interrupted</span></td></tr>
+                <tr data-status="completed"><td class="muted">Dec 16, 2026 &bull; 04:00 PM</td><td>Database Management Systems</td><td><strong>90m</strong></td><td><span class="status-pill completed">Completed</span></td></tr>
+                <tr data-status="completed"><td class="muted">Dec 15, 2026 &bull; 10:00 AM</td><td>Data Structures &amp; Algorithms</td><td><strong>50m</strong></td><td><span class="status-pill completed">Completed</span></td></tr>
+                <tr data-status="completed"><td class="muted">Dec 14, 2026 &bull; 06:30 PM</td><td>Operating Systems</td><td><strong>25m</strong></td><td><span class="status-pill completed">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PROFILE & SETTINGS -->
+      <div id="page-profile-settings" class="dash-page">
+        <header class="dash-topbar">
+          <div>
+            <h1 class="dash-greeting">Profile &amp; Settings</h1>
+            <p class="page-sub">Manage your student profile, daily study targets, and preferences.</p>
+          </div>
+        </header>
+
+        <div class="panel-card profile-banner">
+          <div class="profile-left">
+            <div class="user-avatar lg">AS</div>
+            <div>
+              <h2 class="panel-title">Aarav Sharma</h2>
+              <p class="panel-subtitle">aarav.sharma@eng.edu</p>
+              <span class="avg-pill">B.Tech Computer Engineering &bull; Final Year</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-save-prefs">Save Preferences</button>
+        </div>
+
+        <div class="middle-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="panel-card">
+            <h3 class="card-heading">Daily Study Goal</h3>
+            <div class="progress-row-label"><span>Target hours per day</span><strong class="purple-text" id="goal-hrs-val">5.0 hrs</strong></div>
+            <input type="range" min="1" max="12" step="0.5" value="5" id="goal-hrs-slider" class="range-slider" />
+          </div>
+          <div class="panel-card">
+            <h3 class="card-heading">Theme Settings</h3>
+            <div class="two-col-inputs">
+              <button type="button" class="dur-pill active">Light (Default)</button>
+              <button type="button" class="dur-pill">System Auto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="card-heading">Notification Preferences</h3>
+          <div class="app-toggle-list">
+            <label class="app-toggle-item"><div><strong>Focus session completion alerts</strong><span>Play chime and show summary when timer ends</span></div><input type="checkbox" checked /><span class="switch"></span></label>
+            <label class="app-toggle-item"><div><strong>Daily AI study reminder</strong><span>Notify at 08:00 AM with today's chapter targets</span></div><input type="checkbox" checked /><span class="switch"></span></label>
+          </div>
+        </div>
+
+        <div class="panel-card profile-banner">
+          <div><h3 class="card-heading" style="margin-bottom:2px;">Account Session</h3><p class="panel-subtitle" id="session-auth-provider">Signed in with FocusForge</p></div>
+          <button type="button" class="btn btn-danger-outline" id="btn-settings-logout">Log Out</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== ADD SUBJECT MODAL ==================== -->
+  <div id="subject-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="subject-modal-title">Add New Subject</h2>
+        <button type="button" class="modal-close" id="btn-close-subject-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="add-subject-form">
+        <div class="form-group">
+          <label for="subject-name-input">Subject Name</label>
+          <input type="text" id="subject-name-input" class="select-input" placeholder="e.g., Computer Networks" required />
+        </div>
+        <div class="two-col-inputs">
+          <div class="form-group">
+            <label for="subject-hours-input">Weekly Goal (Hours)</label>
+            <input type="number" id="subject-hours-input" class="select-input" min="1" max="50" value="6" required />
+          </div>
+          <div class="form-group">
+            <label for="subject-chapters-input">Total Chapters</label>
+            <input type="number" id="subject-chapters-input" class="select-input" min="1" max="100" value="10" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btn-cancel-subject-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

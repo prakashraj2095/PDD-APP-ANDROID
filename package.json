@@ -1,0 +1,9 @@
+{
+  "name": "focusforge",
+  "version": "1.0.0",
+  "description": "FocusForge Student Workspace",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start:backend": "node backend/server.js"
+  }
+}

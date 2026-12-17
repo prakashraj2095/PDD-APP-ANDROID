@@ -1,0 +1,39 @@
+name: FocusForge CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run FocusForge unit & structure tests
+        run: npm test
+
+  selenium-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Selenium
+        run: pip install selenium
+      - name: Start frontend server
+        run: |
+          python -m http.server 8080 --directory frontend &
+          sleep 2
+      - name: Run Selenium E2E tests in headless Chrome
+        run: python tests/test_selenium.py
